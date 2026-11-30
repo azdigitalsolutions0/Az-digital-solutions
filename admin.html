@@ -25,6 +25,11 @@
     .admin-muted{opacity:.72;font-size:.9rem}.admin-photo{max-width:110px;max-height:90px;object-fit:cover;border-radius:8px}
     .admin-message{margin:.7rem 0}.admin-message.error{color:#ff9b9b}.admin-message.success{color:#8de0bd}
     .admin-field{display:grid;gap:.4rem;margin:.8rem 0}.admin-field input{width:100%;padding:.85rem;border-radius:9px}
+    .crm-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:.65rem;margin-top:.9rem}
+    .crm-controls label{display:grid;gap:.3rem;font-size:.82rem}
+    .crm-controls select,.crm-controls input,.crm-controls textarea{width:100%;min-width:0;padding:.65rem;border-radius:8px;border:1px solid rgba(130,190,255,.25);background:#071a30;color:#fff}
+    .crm-controls textarea{min-height:64px;grid-column:1/-1}
+    .crm-save{margin-top:.65rem}
     @media(max-width:620px){.admin-item{grid-template-columns:1fr}.admin-actions{grid-column:1}}
   </style>
 </head>
@@ -49,11 +54,15 @@
       <div class="admin-stat"><span>All reviews</span><strong id="stat-reviews">—</strong></div>
       <div class="admin-stat"><span>Published</span><strong id="stat-visible">—</strong></div>
       <div class="admin-stat"><span>Hidden</span><strong id="stat-hidden">—</strong></div>
-      <div class="admin-stat"><span>Enquiries</span><strong id="stat-enquiries">—</strong></div>
+      <div class="admin-stat"><span>Total enquiries</span><strong id="stat-enquiries">—</strong></div>
+      <div class="admin-stat"><span>New enquiries</span><strong id="stat-new">—</strong></div>
+      <div class="admin-stat"><span>Converted</span><strong id="stat-converted">—</strong></div>
+      <div class="admin-stat"><span>This month</span><strong id="stat-month">—</strong></div>
+      <div class="admin-stat"><span>Follow-ups due</span><strong id="stat-followups">—</strong></div>
     </div>
     <div class="admin-tabs"><button class="active" data-tab="reviews">Reviews</button><button data-tab="enquiries">Enquiries</button></div>
     <section id="reviews-panel" class="admin-panel"><div class="admin-head"><h2>Customer reviews</h2><button id="refresh-reviews" class="admin-action">Refresh</button></div><div id="reviews-list" aria-live="polite">Loading…</div></section>
-    <section id="enquiries-panel" class="admin-panel" hidden><div class="admin-head"><h2>Website enquiries</h2><button id="refresh-enquiries" class="admin-action">Refresh</button></div><div id="enquiries-list" aria-live="polite">Loading…</div></section>
+    <section id="enquiries-panel" class="admin-panel" hidden><div class="admin-head"><h2>Website enquiries</h2><button id="refresh-enquiries" class="admin-action">Refresh</button></div><p class="admin-muted">Track lead status, internal notes and follow-up dates.</p><div id="enquiries-list" aria-live="polite">Loading…</div></section>
     <p id="dashboard-message" class="admin-message" role="status"></p>
   </section>
 </main>
